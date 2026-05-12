@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>$OIL • Black Gold Memecoin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #030303;
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 20%, #2c2a0a 0%, #030303 70%);
+      opacity: 0.7;
+      z-index: -1;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(45deg, rgba(180, 140, 20, 0.02) 0px, rgba(180, 140, 20, 0.02) 2px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 8px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .main-card {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      width: 100%;
+      background: rgba(10, 10, 10, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 3.5rem 3.5rem 3rem 3rem;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(220, 180, 60, 0.15), 0 0 40px rgba(210, 160, 20, 0.3);
+      padding: 2.8rem 2.5rem;
+      color: #f5eedc;
+      transition: all 0.2s ease;
+    }
+
+    /* ========== HIGHLY VISIBLE CORNER IMAGE ========== */
+    .corner-image-container {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      width: 100px;
+      height: 100px;
+      z-index: 10;
+      filter: drop-shadow(0 0 15px #d4af37) drop-shadow(0 0 30px #b8860b);
+      animation: floatOil 3s ease-in-out infinite;
+    }
+
+    @keyframes floatOil {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .corner-image-container svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Glow ring behind image */
+    .glow-behind {
+      position: absolute;
+      top: 0.6rem;
+      right: 1.1rem;
+      width: 110px;
+      height: 110px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.5) 0%, transparent 70%);
+      border-radius: 50%;
+      z-index: 5;
+      filter: blur(8px);
+    }
+    /* ============================================= */
+
+    h1 {
+      font-size: 3.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(to right, #e5c169, #f3e3b0, #ca972c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      line-height: 1.2;
+      padding-right: 110px;
+    }
+
+    .sub-glow {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #c7a43b;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-left: 4px solid #d4af37;
+      padding-left: 1.2rem;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.1), transparent);
+    }
+
+    .vision-text {
+      font-size: 1.2rem;
+      line-height: 1.7;
+      margin: 1.8rem 0 1.2rem;
+      color: #e0d3b0;
+      background: rgba(20, 20, 20, 0.5);
+      border-radius: 2rem;
+      padding: 1.4rem 1.8rem;
+      border: 1px dashed #b49438;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+    }
+
+    .focus-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin: 1.8rem 0 2rem;
+    }
+
+    .focus-item {
+      background: #0e0e0c;
+      border: 1px solid #3a3a2a;
+      border-radius: 2.5rem;
+      padding: 0.8rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 500;
+      color: #f3d779;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      font-size: 0.95rem;
+    }
+
+    .focus-item i {
+      color: #dba927;
+      font-size: 1.2rem;
+    }
+
+    .belief-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0 1.8rem;
+    }
+
+    .belief-badge {
+      background: #101010;
+      border-radius: 2rem;
+      padding: 1rem 1rem;
+      text-align: center;
+      border: 1px solid #534820;
+      font-weight: 600;
+      color: #ebc351;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: 0.2s;
+      backdrop-filter: blur(5px);
+    }
+
+    .help-lines {
+      background: #0a0804;
+      border-radius: 2rem;
+      padding: 1.4rem 1.8rem;
+      margin: 1.8rem 0;
+      border: 1px solid #4d401b;
+      color: #dbca91;
+      font-size: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      align-items: center;
+    }
+
+    .help-lines i {
+      color: #d7a520;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin: 2rem 0 1rem;
+    }
+
+    .btn {
+      background: #1a1a0f;
+      border: 1.5px solid #b4942e;
+      color: #f6e5a2;
+      padding: 0.9rem 2rem;
+      border-radius: 3rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      transition: all 0.25s;
+      backdrop-filter: blur(10px);
+      background: rgba(20, 18, 10, 0.8);
+      letter-spacing: 0.3px;
+    }
+
+    .btn i {
+      font-size: 1.3rem;
+      color: #e7b42c;
+    }
+
+    .btn:hover {
+      background: #2b2612;
+      border-color: #e6b422;
+      box-shadow: 0 0 22px #b38b2c;
+      color: #fff3c9;
+      transform: translateY(-2px);
+    }
+
+    .footer-note {
+      text-align: right;
+      margin-top: 2rem;
+      font-size: 0.7rem;
+      color: #5f5a44;
+      letter-spacing: 0.5px;
+      opacity: 0.8;
+      border-top: 1px solid #2e2a18;
+      padding-top: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tiny-credit {
+      font-size: 0.7rem;
+      color: #786f4b;
+    }
+
+    @media (max-width: 550px) {
+      .main-card {
+        padding: 2rem 1.5rem;
+      }
+      h1 {
+        font-size: 2.5rem;
+        padding-right: 90px;
+      }
+      .corner-image-container {
+        width: 75px;
+        height: 75px;
+        top: 0.8rem;
+        right: 1rem;
+      }
+      .glow-behind {
+        width: 85px;
+        height: 85px;
+        top: 0.4rem;
+        right: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-card">
+    
+    <!-- GLOW BEHIND THE IMAGE -->
+    <div class="glow-behind"></div>
+
+    <!-- ===== HIGHLY VISIBLE OIL BARREL IMAGE IN CORNER ===== -->
+    <div class="corner-image-container" title="$OIL Black Gold">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Barrel shape -->
+        <ellipse cx="60" cy="25" rx="32" ry="10" fill="#1a1a1a" stroke="#D4AF37" stroke-width="3"/>
+        <path d="M28 25 L28 85 C28 95 32 100 42 100 L78 100 C88 100 92 95 92 85 L92 25" fill="#1a1a1a" stroke="#D4AF37" stroke-width="3"/>
+        <ellipse cx="60" cy="85" rx="32" ry="10" fill="#0d0d0d" stroke="#D4AF37" stroke-width="3"/>
+        <!-- Metal bands -->
+        <line x1="28" y1="45" x2="92" y2="45" stroke="#b8942e" stroke-width="2.5"/>
+        <line x1="28" y1="65" x2="92" y2="65" stroke="#b8942e" stroke-width="2.5"/>
+        <!-- Oil drop inside -->
+        <path d="M60 50 L50 68 C50 76 54 82 60 82 C66 82 70 76 70 68 L60 50Z" fill="#2b2b1a" stroke="#e6b422" stroke-width="2.5"/>
+        <path d="M60 55 L54 68 C54 73 57 77 60 77 C63 77 66 73 66 68 L60 55Z" fill="#4a3e1a" opacity="0.8"/>
+        <!-- Label -->
+        <rect x="42" y="33" width="36" height="12" rx="3" fill="#b8942e" opacity="0.9"/>
+        <text x="60" y="42" text-anchor="middle" font-size="9" font-weight="900" fill="#000" font-family="Arial">$OIL</text>
+        <!-- Shine -->
+        <circle cx="48" cy="72" r="2" fill="#f5e6a3" opacity="0.7"/>
+      </svg>
+    </div>
+    <!-- ================================================== -->
+
+    <h1>
+      <span>🛢️ $OIL</span>
+      <span style="font-size: 2rem;">⛽</span>
+    </h1>
+    <div class="sub-glow">
+      <i class="fas fa-fire"></i> BLACK GOLD • GENUINE MOVEMENT
+    </div>
+
+    <div class="vision-text">
+      <strong style="color:#f3cd5b;">WELCOME TO $OIL —</strong> where crude conviction meets digital scarcity. 
+      $OIL is not just another memecoin fabricated on synthetic hype and cloned trends. Our vision is to architect a 
+      <span style="color:#e7b42c;">long-term, value-driven ecosystem</span> with authentic identity, organic community expansion, 
+      and unshakable transparency. We are in the primordial building phase — the genesis block for true believers 
+      to grow alongside the project from wellhead to refinery. 🚀🌍
+    </div>
+
+    <div style="margin: 1.8rem 0 1rem;">
+      <h3 style="color:#cbac3e; display: flex; gap:0.5rem; align-items:center;">
+        <i class="fas fa-oil-can"></i> 🔥 CURRENT MAIN FOCUS
+      </h3>
+    </div>
+
+    <div class="focus-grid">
+      <div class="focus-item"><i class="fab fa-x-twitter"></i> Organic X/Twitter momentum</div>
+      <div class="focus-item"><i class="fas fa-users"></i> Loyal community cultivation</div>
+      <div class="focus-item"><i class="fas fa-chart-line"></i> Visibility & engagement</div>
+      <div class="focus-item"><i class="fas fa-database"></i> DEX info refinement</div>
+      <div class="focus-item"><i class="fas fa-certificate"></i> Token Name • Logo</div>
+      <div class="focus-item"><i class="fas fa-globe"></i> Website • Socials</div>
+      <div class="focus-item"><i class="fab fa-telegram-plane"></i> Telegram links</div>
+    </div>
+
+    <div style="background: rgba(212, 175, 55, 0.08); border-radius: 2rem; padding: 1rem 1.5rem; margin: 1.5rem 0;">
+      <p style="color:#e9d284; font-weight: 500; display: flex; gap:0.8rem; align-items: center;">
+        <i class="fas fa-shield-haltered"></i> 
+        <span><strong>Professionalism & transparency</strong> are the bedrock. No half measures.</span>
+      </p>
+    </div>
+
+    <h3 style="color:#cbac3e; margin-top: 1.5rem; display: flex; gap:0.5rem;">
+      <i class="fas fa-globe-americas"></i> 🌍 WHAT WE BELIEVE
+    </h3>
+    <div class="belief-section">
+      <div class="belief-badge"><i class="fas fa-ban"></i> No fake hype</div>
+      <div class="belief-badge"><i class="fas fa-bullhorn" style="color:#b3923a;"></i> No forced marketing</div>
+      <div class="belief-badge"><i class="fas fa-hand-peace"></i> Zero rugpull intent</div>
+      <div class="belief-badge"><i class="fas fa-seedling"></i> Step-by-step growth</div>
+      <div class="belief-badge"><i class="fas fa-handshake"></i> Real people, real value</div>
+    </div>
+
+    <div style="color:#d4bc6c; margin: 1.2rem 0; font-style: italic; background: #0c0b07; padding: 0.8rem 1.5rem; border-radius: 2rem;">
+      <i class="fas fa-star" style="margin-right: 0.4rem;"></i> 
+      Early supporters are the cornerstone — they will always be prioritized as $OIL refines into a blue-chip meme asset.
+    </div>
+
+    <h3 style="color:#cbac3e; margin: 1.8rem 0 0.5rem; display: flex; gap:0.5rem;">
+      <i class="fas fa-hand-holding-heart"></i> 🤝 HOW YOU CAN HELP
+    </h3>
+    <div class="help-lines">
+      <span><i class="fas fa-comment-dots"></i> Stay active</span>
+      <span><i class="fas fa-retweet"></i> Engage on X</span>
+      <span><i class="fas fa-user-plus"></i> Invite genuine members</span>
+      <span><i class="fas fa-lightbulb"></i> Share strategies</span>
+      <span><i class="fas fa-hammer"></i> Build identity</span>
+    </div>
+
+    <p style="color:#c6b06c; margin: 1.2rem 0 0.5rem; font-weight: 500;">
+      We are refining something different. If you resonate with long-term vision, community tensile strength, and organic wellspring growth — <strong>welcome to $OIL</strong> 🛢️🔥
+    </p>
+
+    <!-- Clickable Telegram & Twitter links -->
+    <div class="cta-buttons">
+      <a href="https://t.me/+gtfCZ5QYOSkxMTIx" target="_blank" rel="noopener noreferrer" class="btn">
+        <i class="fab fa-telegram-plane"></i> Join Telegram
+      </a>
+      <a href="https://x.com/OilPeaceCoin" target="_blank" rel="noopener noreferrer" class="btn">
+        <i class="fab fa-x-twitter"></i> Follow on X
+      </a>
+    </div>
+
+    <div class="footer-note">
+      <span><i class="fas fa-oil-can" style="color:#b4942e;"></i> Black gold standard</span>
+      <span class="tiny-credit">created by auracr</span>
+    </div>
+
+    <!-- Innovative meme coin words -->
+    <div style="font-size: 0.75rem; color: #5f5a38; margin-top: 0.5rem; text-align: center; opacity:0.8; letter-spacing:0.3px;">
+      <i class="fas fa-droplet"></i> meme-coin integrity • decentralised grit • barrel-proof community • liquid authenticity • fossil-fueled fairness
+    </div>
+  </div>
+</body>
+</html>
